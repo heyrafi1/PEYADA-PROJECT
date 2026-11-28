@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="index.html">Home</a>
+    <a href="login.html">Log in</a>
+    <a href="register.html">Sign up</a>
+  </div>
+
+  <div class="card">
+    <!-- form 2: sign up -->
+    <form id="registerForm" action="#" method="post" onsubmit="return validateRegister()" onreset="setTimeout(showRiderFields, 0)" novalidate>
+      <fieldset>
+        <legend>Create account</legend>
+
+        <div class="form-row">
+          <label for="role">I want to</label>
+          <select id="role" name="role" onchange="showRiderFields()">
+            <option value="">-- Select --</option>
+            <option value="customer">Send parcels</option>
+            <option value="rider">Deliver as a rider</option>
+          </select>
+          <span class="error" id="roleError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name">
+          <span class="error" id="nameError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email">
+          <span class="error" id="emailError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="phone">Mobile</label>
+          <input type="text" id="phone" name="phone" maxlength="11" placeholder="01712345678">
+          <span class="error" id="phoneError"></span>
+        </div>
+
+        <!-- the vehicle row is added here by JavaScript only when the user picks rider -->
+        <div id="vehicleHolder"></div>
+
+        <div class="form-row">
+          <label>Gender</label>
+          <span class="choice">
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+          </span>
+          <span class="choice">
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+          </span>
+          <span class="error" id="genderError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password (8+ characters)</label>
+          <input type="password" id="password" name="password" onkeyup="checkStrength('password', 'meterBar', 'meterText')">
+          <div class="meter"><div id="meterBar"></div></div>
+          <span class="hint" id="meterText"></span>
+          <span class="error" id="passwordError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="confirm">Confirm password</label>
+          <input type="password" id="confirm" name="confirm">
+          <span class="error" id="confirmError"></span>
+        </div>
+
+        <div class="form-row">
+          <input type="checkbox" id="terms" name="terms">
+          <label for="terms" class="inline">I accept the terms and conditions</label>
+          <span class="error" id="termsError"></span>
+        </div>
+
+        <input type="submit" value="Sign up" class="btn">
+        <input type="reset" value="Reset" class="btn btn-grey">
+      </fieldset>
+    </form>
+
+    <div id="registerMessage" class="message"></div>
+    <p>Already have an account? <a href="login.html">Log in</a></p>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
