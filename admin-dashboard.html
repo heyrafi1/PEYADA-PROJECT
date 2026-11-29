@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin dashboard - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-riders.html">Riders</a>
+    <a href="admin-settings.html">Settings</a>
+    <a href="change-password.html">Password</a>
+    <span>Admin</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page-wide">
+    <h1>Admin dashboard</h1>
+
+    <div class="stat">
+      <h2 id="orderCount">0</h2>
+      <p>All orders</p>
+    </div>
+    <div class="stat">
+      <h2 id="deliveredCount">0</h2>
+      <p>Delivered</p>
+    </div>
+    <div class="stat">
+      <h2 id="riderCount">0</h2>
+      <p>Active riders</p>
+    </div>
+    <div class="stat">
+      <h2 id="waitingCount">0</h2>
+      <p>Riders waiting for approval</p>
+    </div>
+
+    <div id="adminMessage" class="message"></div>
+
+    <!-- form 5: search all orders -->
+    <form id="adminFilterForm" action="#" method="post" onsubmit="return validateAdminFilter()" novalidate>
+      <fieldset>
+        <legend>Search all orders</legend>
+
+        <div class="form-row">
+          <label for="search">Order number, customer or place</label>
+          <input type="text" id="search" name="search" placeholder="Example: 15 or Sabbir">
+          <span class="error" id="searchError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" name="statusFilter">
+            <option value="all">All</option>
+            <option value="Pending">Pending</option>
+            <option value="On the way">On the way</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="typeFilter">Type</label>
+          <select id="typeFilter" name="typeFilter">
+            <option value="all">All</option>
+            <option value="Parcel">Parcel</option>
+            <option value="Food">Food</option>
+            <option value="Document">Document</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="fromDate">From date</label>
+          <input type="date" id="fromDate" name="fromDate">
+          <span class="error" id="fromDateError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="toDate">To date</label>
+          <input type="date" id="toDate" name="toDate">
+          <span class="error" id="toDateError"></span>
+        </div>
+
+        <input type="submit" value="Search" class="btn">
+        <input type="button" value="Show all" class="btn btn-grey" onclick="showAllAdminOrders()">
+      </fieldset>
+    </form>
+
+    <p class="hint" id="resultCount"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Route</th>
+          <th>Type</th>
+          <th>Fare</th>
+          <th>Rider</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="adminOrdersBody"></tbody>
+    </table>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    showAdminStats();
+    showAdminOrders(adminOrders);
+  </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage riders - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-riders.html">Riders</a>
+    <a href="admin-settings.html">Settings</a>
+    <a href="change-password.html">Password</a>
+    <span>Admin</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page-wide">
+    <h1>Manage riders</h1>
+    <p class="hint">New riders must be approved before they can take orders.</p>
+
+    <div id="riderMessage" class="message"></div>
+
+    <!-- form 6: search riders -->
+    <form id="riderSearchForm" action="#" method="post" onsubmit="return validateRiderSearch()" novalidate>
+      <fieldset>
+        <legend>Search riders</legend>
+
+        <div class="form-row">
+          <label for="riderName">Rider name</label>
+          <input type="text" id="riderName" name="riderName" placeholder="Example: Rahim">
+          <span class="error" id="riderNameError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="riderStatus">Status</label>
+          <select id="riderStatus" name="riderStatus">
+            <option value="all">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="riderArea">Area</label>
+          <select id="riderArea" name="riderArea">
+            <option value="all">All areas</option>
+            <option value="Gazipur">Gazipur</option>
+            <option value="Dhaka">Dhaka</option>
+          </select>
+        </div>
+
+        <input type="submit" value="Search" class="btn">
+        <input type="button" value="Show all" class="btn btn-grey" onclick="showAllRiders()">
+      </fieldset>
+    </form>
+
+    <p class="hint" id="riderResultCount"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Area</th>
+          <th>Vehicle</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="ridersBody"></tbody>
+    </table>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    showRiders(riders);
+  </script>
+</body>
+</html>

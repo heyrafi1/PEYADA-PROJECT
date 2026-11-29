@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My deliveries - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="my-deliveries.html">My deliveries</a>
+    <a href="new-delivery.html">New delivery</a>
+    <a href="customer-profile.html">Addresses</a>
+    <a href="change-password.html">Password</a>
+    <span>Customer</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page">
+    <h1>My orders</h1>
+    <p><a href="new-delivery.html" class="btn">New delivery</a></p>
+
+    <!-- form 1: search my orders -->
+    <form id="filterForm" action="#" method="post" onsubmit="return validateFilter()" novalidate>
+      <fieldset>
+        <legend>Search orders</legend>
+
+        <div class="form-row">
+          <label for="search">Order number or place</label>
+          <input type="text" id="search" name="search" placeholder="Example: 11 or Uttara">
+          <span class="error" id="searchError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" name="statusFilter">
+            <option value="all">All</option>
+            <option value="Pending">Pending</option>
+            <option value="On the way">On the way</option>
+            <option value="Delivered">Delivered</option>
+            <option value="Cancelled">Cancelled</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="fromDate">From date</label>
+          <input type="date" id="fromDate" name="fromDate">
+          <span class="error" id="fromDateError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="toDate">To date</label>
+          <input type="date" id="toDate" name="toDate">
+          <span class="error" id="toDateError"></span>
+        </div>
+
+        <input type="submit" value="Search" class="btn">
+        <input type="button" value="Show all" class="btn btn-grey" onclick="showAllOrders()">
+      </fieldset>
+    </form>
+
+    <p class="hint" id="resultCount"></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Drop-off</th>
+          <th>Type</th>
+          <th>Fare</th>
+          <th>Status</th>
+          <th>Track</th>
+        </tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/customer.js"></script>
+  <script>
+    showOrders(orders);
+  </script>
+</body>
+</html>

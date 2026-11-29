@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved addresses - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="my-deliveries.html">My deliveries</a>
+    <a href="new-delivery.html">New delivery</a>
+    <a href="customer-profile.html">Addresses</a>
+    <a href="change-password.html">Password</a>
+    <span>Customer</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page">
+    <h1>Saved addresses</h1>
+
+    <p class="hint" id="addressCount"></p>
+    <ul class="address-list" id="addressList"></ul>
+
+    <div id="addressMessage" class="message"></div>
+
+    <!-- form 4: add an address -->
+    <form id="addressForm" action="#" method="post" onsubmit="return validateAddress()" novalidate>
+      <fieldset>
+        <legend>Add an address</legend>
+
+        <div class="form-row">
+          <label for="label">Label</label>
+          <select id="label" name="label">
+            <option value="">-- Select --</option>
+            <option value="Home">Home</option>
+            <option value="Office">Office</option>
+            <option value="Other">Other</option>
+          </select>
+          <span class="error" id="labelError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="place">Full address</label>
+          <input type="text" id="place" name="place" placeholder="House, road, area, city">
+          <span class="error" id="placeError"></span>
+        </div>
+
+        <input type="submit" value="Save address" class="btn">
+      </fieldset>
+    </form>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/customer.js"></script>
+  <script>
+    showAddresses();
+  </script>
+</body>
+</html>
