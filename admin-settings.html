@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin settings - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="admin-riders.html">Riders</a>
+    <a href="admin-settings.html">Settings</a>
+    <a href="change-password.html">Password</a>
+    <span>Admin</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page">
+    <h1>Admin settings</h1>
+
+    <div id="rateMessage" class="message"></div>
+
+    <!-- form 7: fare rates -->
+    <form id="rateForm" action="#" method="post" onsubmit="return validateRates()" novalidate>
+      <fieldset>
+        <legend>Fare rates</legend>
+
+        <div class="form-row">
+          <label for="base">Base fare (Tk)</label>
+          <input type="number" id="base" name="base">
+          <span class="error" id="baseError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="perKm">Rate per km (Tk)</label>
+          <input type="number" id="perKm" name="perKm">
+          <span class="error" id="perKmError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="perKg">Rate per kg (Tk)</label>
+          <input type="number" id="perKg" name="perKg">
+          <span class="error" id="perKgError"></span>
+        </div>
+
+        <p class="fare-box" id="rateExample"></p>
+        <input type="submit" value="Save rates" class="btn">
+      </fieldset>
+    </form>
+
+    <h2>Announcements</h2>
+    <div id="announcementList"></div>
+
+    <div id="announcementMessage" class="message"></div>
+
+    <!-- form 8: send an announcement -->
+    <form id="announcementForm" action="#" method="post" onsubmit="return validateAnnouncement()" novalidate>
+      <fieldset>
+        <legend>New announcement</legend>
+
+        <div class="form-row">
+          <label for="audience">Send to</label>
+          <select id="audience" name="audience">
+            <option value="">-- Select --</option>
+            <option value="All">Everyone</option>
+            <option value="Customers">Customers</option>
+            <option value="Riders">Riders</option>
+          </select>
+          <span class="error" id="audienceError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" placeholder="Short title">
+          <span class="error" id="titleError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="text">Message</label>
+          <textarea id="text" name="text" rows="4" onkeyup="showCount('text', 'textCount', 150)"></textarea>
+          <span class="counter" id="textCount">0 / 150</span>
+          <span class="error" id="textError"></span>
+        </div>
+
+        <input type="submit" value="Send announcement" class="btn">
+      </fieldset>
+    </form>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    showRates();
+    showAnnouncements();
+  </script>
+</body>
+</html>

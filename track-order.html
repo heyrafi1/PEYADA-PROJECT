@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track order - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="my-deliveries.html">My deliveries</a>
+    <a href="new-delivery.html">New delivery</a>
+    <a href="customer-profile.html">Addresses</a>
+    <a href="change-password.html">Password</a>
+    <span>Customer</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page">
+    <h1 id="orderTitle">Track order</h1>
+    <div id="trackMessage" class="message"></div>
+
+    <div id="trackBox">
+      <p>Progress</p>
+      <div class="progress"><div id="bar"></div></div>
+
+      <div class="info-boxes">
+        <div>
+          <h3>Order details</h3>
+          <p>From: <span id="from">-</span></p>
+          <p>To: <span id="to">-</span></p>
+          <p>Distance: <span id="distText">-</span></p>
+          <p>Fare: <span id="fareValue">-</span></p>
+          <p>Rider: <span id="riderName">-</span></p>
+          <p>Status: <b id="statusText">-</b></p>
+          <button type="button" id="cancelBtn" class="btn btn-red" onclick="cancelOrder()">Cancel order</button>
+        </div>
+        <div>
+          <h3>Process</h3>
+          <ul class="steps" id="steps"></ul>
+        </div>
+      </div>
+
+      <!-- form 3: rating, shown only after delivery -->
+      <form id="rateForm" action="#" method="post" onsubmit="return validateRating()" novalidate>
+        <fieldset>
+          <legend>Rate the rider</legend>
+
+          <div class="form-row">
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+              <option value="">-- Select --</option>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Good</option>
+              <option value="3">3 - Okay</option>
+              <option value="2">2 - Bad</option>
+              <option value="1">1 - Very bad</option>
+            </select>
+            <span class="error" id="ratingError"></span>
+          </div>
+
+          <div class="form-row">
+            <label for="comment">Comment (optional)</label>
+            <textarea id="comment" name="comment" rows="3" onkeyup="showCount('comment', 'commentCount', 100)"></textarea>
+            <span class="counter" id="commentCount">0 / 100</span>
+            <span class="error" id="commentError"></span>
+          </div>
+
+          <input type="submit" value="Send rating" class="btn">
+        </fieldset>
+      </form>
+    </div>
+
+    <p>Demo orders: <a href="track-order.html?id=11">#11 delivered</a> |
+       <a href="track-order.html?id=13">#13 on the way</a> |
+       <a href="track-order.html?id=14">#14 pending</a></p>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/customer.js"></script>
+  <script>
+    showTrack();
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New delivery - Peyada</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    Peyada
+    <a href="my-deliveries.html">My deliveries</a>
+    <a href="new-delivery.html">New delivery</a>
+    <a href="customer-profile.html">Addresses</a>
+    <a href="change-password.html">Password</a>
+    <span>Customer</span>
+    <a href="login.html">Log out</a>
+  </div>
+
+  <div class="page">
+    <h1>New delivery</h1>
+    <p>Click the map once for the pickup point, and again for the drop-off point.</p>
+
+    <!-- the map is a box. every click puts a dot on it -->
+    <div id="map" class="map" onclick="mapClick(event)"></div>
+    <p class="hint" id="mapHelp">Step 1: click the pickup point.</p>
+    <p><button type="button" class="btn btn-grey" onclick="resetPoints()">Reset points</button></p>
+
+    <div id="orderMessage" class="message"></div>
+
+    <!-- form 2: the order -->
+    <form id="orderForm" action="#" method="post" onsubmit="return validateDelivery()" novalidate>
+      <fieldset>
+        <legend>Delivery details</legend>
+
+        <div class="form-row">
+          <label for="pickup">Pickup address</label>
+          <input type="text" id="pickup" name="pickup" placeholder="House, road, area">
+          <span class="error" id="pickupError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="drop">Drop-off address</label>
+          <input type="text" id="drop" name="drop" placeholder="House, road, area">
+          <span class="error" id="dropError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="rname">Receiver name</label>
+          <input type="text" id="rname" name="rname">
+          <span class="error" id="rnameError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="rphone">Receiver mobile</label>
+          <input type="text" id="rphone" name="rphone" maxlength="11" placeholder="01712345678">
+          <span class="error" id="rphoneError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="type">Type</label>
+          <select id="type" name="type">
+            <option value="">-- Select type --</option>
+            <option value="Parcel">Parcel</option>
+            <option value="Food">Food</option>
+            <option value="Document">Document</option>
+          </select>
+          <span class="error" id="typeError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" name="weight" step="0.1" onkeyup="calculateFare()" onchange="calculateFare()">
+          <span class="error" id="weightError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="distance">Distance (km), filled from the map</label>
+          <input type="number" id="distance" name="distance" readonly>
+          <span class="error" id="distanceError"></span>
+        </div>
+
+        <div class="form-row">
+          <label for="note">Note for the rider (optional)</label>
+          <textarea id="note" name="note" rows="3" onkeyup="showCount('note', 'noteCount', 100)"></textarea>
+          <span class="counter" id="noteCount">0 / 100</span>
+          <span class="error" id="noteError"></span>
+        </div>
+
+        <div class="form-row">
+          <label>Payment</label>
+          <span class="choice">
+            <input type="radio" id="payCash" name="payment" value="Cash">
+            <label for="payCash">Cash on delivery</label>
+          </span>
+          <span class="choice">
+            <input type="radio" id="payBkash" name="payment" value="bKash">
+            <label for="payBkash">bKash</label>
+          </span>
+          <span class="error" id="paymentError"></span>
+        </div>
+      </fieldset>
+
+      <div class="fare-box" id="fareText">Fare will be shown after you select pickup and drop-off</div>
+
+      <input type="submit" value="Place order" class="btn">
+    </form>
+  </div>
+
+  <script src="js/validate.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
