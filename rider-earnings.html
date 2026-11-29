@@ -29,7 +29,8 @@
     <div id="cashoutMessage" class="message"></div>
 
     <!-- form 4: cash out -->
-    <form id="cashoutForm" action="#" method="post" onsubmit="return validateCashout()" novalidate>
+    <!-- FIXED: Removed action="#" and method="post" to prevent 405 error -->
+    <form id="cashoutForm" onsubmit="validateCashout(); return false;" novalidate>
       <fieldset>
         <legend>Cash out</legend>
 
