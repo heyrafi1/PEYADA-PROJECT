@@ -255,3 +255,11 @@ function validateChange() {
   }
   return false;
 }
+
+// Reset button: also remove the vehicle row, errors, message and strength bar
+function resetRegister() {
+  showRiderFields();
+  clearErrors(["role", "name", "email", "phone", "gender", "password", "confirm", "terms"]);
+  hideMessage("registerMessage");
+  checkStrength("password", "meterBar", "meterText");
+}
