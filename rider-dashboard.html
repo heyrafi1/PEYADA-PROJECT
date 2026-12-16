@@ -37,7 +37,6 @@
     <div id="onlineMessage" class="message"></div>
 
     <!-- form 1: go online -->
-    <!-- FIXED: Removed action="#" and method="post" to prevent 405 error -->
     <form id="onlineForm" onsubmit="validateOnline(); return false;" novalidate>
       <fieldset>
         <legend>Go online</legend>
@@ -70,7 +69,7 @@
         </div>
 
         <input type="submit" value="Go online" class="btn btn-green">
-        <button type="button" id="goOffline" class="btn btn-grey hidden" onclick="goOffline()">Go offline</button>
+        <button type="button" id="goOffline" class="btn btn-grey hidden" onclick="stopOnline()">Go offline</button>
       </fieldset>
     </form>
 
@@ -80,7 +79,6 @@
     <h2>Open orders</h2>
 
     <!-- form 2: find open orders -->
-    <!-- FIXED: Removed action="#" and method="post" to prevent 405 error -->
     <form id="searchForm" onsubmit="validateSearch(); return false;" novalidate>
       <fieldset>
         <legend>Find orders</legend>

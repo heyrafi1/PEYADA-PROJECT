@@ -51,7 +51,7 @@ function validateOnline() {
   return false;
 }
 
-function goOffline() {
+function stopOnline() {
   online = false;
   showStats();
   document.getElementById("goOffline").style.display = "none";
@@ -113,7 +113,7 @@ function validateSearch() {
   let type = document.getElementById("searchType").value;
   let maxKm = document.getElementById("maxKm").value;
 
-  if (maxKm != "" && (Number(maxKm) <= 0 || Number(maxKm) > 50)) {
+  if (maxKm != "" && (Number(maxKm) < 1 || Number(maxKm) > 50)) {
     setError("maxKm", "Distance must be between 1 and 50 km");
     ok = false;
   }
@@ -235,10 +235,10 @@ function validateProfile() {
 
   if (ok) {
     // show the saved data in the summary box
-    document.getElementById("sumName").innerHTML = name;
-    document.getElementById("sumPhone").innerHTML = phone;
-    document.getElementById("sumVehicle").innerHTML = vehicle;
-    document.getElementById("sumPlate").innerHTML = plate == "" ? "-" : plate;
+    document.getElementById("sumName").textContent = name;
+    document.getElementById("sumPhone").textContent = phone;
+    document.getElementById("sumVehicle").textContent = vehicle;
+    document.getElementById("sumPlate").textContent = plate == "" ? "-" : plate;
     showMessage("profileMessage", "Profile updated.", "ok");
   } else {
     showMessage("profileMessage", "Please fix the red fields.", "bad");
@@ -311,7 +311,7 @@ function validateCashout() {
 
   if (ok) {
     balance = balance - amount;
-    cashoutHistory.push({ date: "2026-11-23", method: method, amount: amount });
+    cashoutHistory.push({ date: new Date().toISOString().slice(0, 10), method: method, amount: amount });
     document.getElementById("cashoutForm").reset();
     changeMethod();
     showBalance();
@@ -320,4 +320,11 @@ function validateCashout() {
     showMessage("cashoutMessage", "Please fix the red fields.", "bad");
   }
   return false;
+}
+
+// Reset button: also clear the red errors, the message and the counter
+function resetProfile() {
+  clearErrors(["name", "phone", "vehicle", "plate", "bio", "license"]);
+  hideMessage("profileMessage");
+  document.getElementById("bioCount").innerHTML = "0 / 150";
 }

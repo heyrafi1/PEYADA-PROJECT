@@ -31,8 +31,7 @@
     <div id="profileMessage" class="message"></div>
 
     <!-- form 3: update profile -->
-    <!-- FIXED: Removed action="#" and method="post" to prevent 405 error -->
-    <form id="profileForm" onsubmit="validateProfile(); return false;" novalidate>
+    <form id="profileForm" onreset="resetProfile()" onsubmit="validateProfile(); return false;" novalidate>
       <fieldset>
         <legend>Update profile</legend>
 
