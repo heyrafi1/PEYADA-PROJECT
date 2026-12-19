@@ -44,16 +44,6 @@ CREATE TABLE cashouts (
   FOREIGN KEY (rider_id) REFERENCES riders(user_id) ON DELETE CASCADE
 );
 
--- sample data (rider login: arif@gmail.com / rider1234)
-INSERT INTO users (id, name, email, phone, password_hash, role) VALUES
-(1, 'Arif', 'arif@gmail.com', '01712345678', '$2y$10$Ef8PmDJDKiS0ZKkgg3zj..MJkfdjubJ2tbSM17ldJdw14tY4r4WmW', 'rider');
-INSERT INTO riders VALUES (1, 'Motorbike', 'DHAKA-METRO-HA-12-3456', 'Dhaka', '', 1450);
-INSERT INTO cashouts (rider_id, method, account, amount) VALUES (1, 'bKash', '01712345678', 500);
-INSERT INTO users (id, name, email, phone, password_hash, role) VALUES
-(2, 'Atonu', 'atonu@gmail.com', '01812345678', '$2y$10$Ef8PmDJDKiS0ZKkgg3zj..MJkfdjubJ2tbSM17ldJdw14tY4r4WmW', 'rider'),
-(3, 'Nisa', 'nisa@gmail.com', '01912345678', '$2y$10$Ef8PmDJDKiS0ZKkgg3zj..MJkfdjubJ2tbSM17ldJdw14tY4r4WmW', 'customer');
-INSERT INTO riders VALUES (2, 'Bicycle', NULL, 'Gazipur', '', 600);
-
 -- shared with Arafat (customer makes orders, rider delivers them)
 CREATE TABLE orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
