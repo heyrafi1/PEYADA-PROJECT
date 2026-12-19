@@ -3,7 +3,7 @@ let form = document.getElementById("searchForm");
 
 function loadOrders() {
   let query = new URLSearchParams(new FormData(form)).toString();
-  fetch("index.php?page=api_orders&" + query)
+  fetch("../controllers/ApiOrdersController.php?" + query)
     .then(function (response) { return response.json(); })
     .then(function (data) {
       document.getElementById("kmError").textContent = data.error || "";
