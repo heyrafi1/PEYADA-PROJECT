@@ -1,27 +1,23 @@
-<?php $title = "Change password"; $author = "Imran"; include "header.php"; ?>
+<?php
+require_once(__DIR__ . "/../helpers.php");
+$title = "Change password"; $author = "Imran";
+needLogin();
+include __DIR__ . "/../header.php";
+$errors = flash("errors") ?: [];
+$old = flash("old") ?: [];
+$message = flash("message");
+?>
 <div class="card">
   <?php if ($message): ?><div class="message ok"><?= e($message) ?></div><?php endif; ?>
-  <form method="post" action="index.php?page=change" novalidate>
-    <input type="hidden" name="token" value="<?= e($_SESSION["token"]) ?>">
+  <form method="post" action="../controllers/ChangeController.php" novalidate>
+    <input type="hidden" name="token" value="<?= e(token()) ?>">
     <fieldset>
       <legend>Change password</legend>
-      <div class="form-row">
-        <label for="old">Current password</label>
-        <input type="password" id="old" name="old">
-        <span class="error"><?= e($errors["old"] ?? "") ?></span>
-      </div>
-      <div class="form-row">
-        <label for="password">New password (8+ characters)</label>
-        <input type="password" id="password" name="password">
-        <span class="error"><?= e($errors["password"] ?? "") ?></span>
-      </div>
-      <div class="form-row">
-        <label for="confirm">Confirm password</label>
-        <input type="password" id="confirm" name="confirm">
-        <span class="error"><?= e($errors["confirm"] ?? "") ?></span>
-      </div>
+      <?php field("old", "Current password", "password", $errors); ?>
+      <?php field("password", "New password (8+ characters)", "password", $errors); ?>
+      <?php field("confirm", "Repeat new password", "password", $errors); ?>
       <input type="submit" value="Change password" class="btn">
     </fieldset>
   </form>
 </div>
-<?php include "footer.php"; ?>
+<?php include __DIR__ . "/../footer.php"; ?>

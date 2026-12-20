@@ -1,23 +1,24 @@
-<?php $title = "Log in"; $author = "Imran"; include "header.php"; ?>
+<?php
+require_once(__DIR__ . "/../helpers.php");
+$title = "Log in"; $author = "Imran";
+
+include __DIR__ . "/../header.php";
+$errors = flash("errors") ?: [];
+$old = flash("old") ?: [];
+$message = flash("message");
+?>
 <div class="card">
   <?php if ($message): ?><div class="message ok"><?= e($message) ?></div><?php endif; ?>
-  <form method="post" action="index.php?page=login" novalidate>
-    <input type="hidden" name="token" value="<?= e($_SESSION["token"]) ?>">
+  <form method="post" action="../controllers/LoginController.php" novalidate>
+    <input type="hidden" name="token" value="<?= e(token()) ?>">
     <fieldset>
       <legend>Log in</legend>
-      <div class="form-row">
-        <label for="email">Email</label>
-        <input type="email" id="email" name="email" value="<?= e(post('email') ?: ($_COOKIE['email'] ?? '')) ?>">
-        <span class="error"><?= e($errors["email"] ?? "") ?></span>
-      </div>
-      <div class="form-row">
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password">
-        <span class="error"><?= e($errors["password"] ?? "") ?></span>
-      </div>
+      <?php field("email", "Email", "email", $errors, $old ?: ["email" => $_COOKIE["email"] ?? ""]); ?>
+      <?php field("password", "Password", "password", $errors); ?>
+      <p><a href="forgot.php">Forgot password?</a></p>
       <input type="submit" value="Log in" class="btn">
     </fieldset>
   </form>
-  <p><a href="index.php?page=forgot">Forgot password?</a> | <a href="index.php?page=register">Create account</a></p>
+  <p>New here? <a href="register.php">Create an account</a></p>
 </div>
-<?php include "footer.php"; ?>
+<?php include __DIR__ . "/../footer.php"; ?>
