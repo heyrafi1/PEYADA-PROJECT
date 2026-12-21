@@ -58,21 +58,31 @@ $message = flash("message");
 
   <?php if ($dash["online"] && !$active): ?>
     <h2>Open orders in <?= e($dash["area"]) ?></h2>
-    <form id="searchForm">
+    <form method="get" action="../controllers/DashboardIndexController.php" novalidate>
       <fieldset>
         <legend>Find orders</legend>
         <div class="form-row"><label>Type</label>
-          <select name="type"><option value="all">All types</option><option>Parcel</option><option>Food</option><option>Document</option></select></div>
+          <select name="type">
+            <option value="all">All types</option>
+            <?php foreach (["Parcel", "Food", "Document"] as $t): ?>
+              <option <?= $dash["type"] === $t ? "selected" : "" ?>><?= $t ?></option>
+            <?php endforeach; ?>
+          </select></div>
         <div class="form-row"><label>Maximum distance (km, optional)</label>
-          <input type="number" name="maxKm" step="0.5"><span class="error" id="kmError"></span></div>
+          <input type="number" name="maxKm" step="0.5" value="<?= e($dash["km"]) ?>"><span class="error"><?= e($dash["kmError"]) ?></span></div>
         <input type="submit" value="Search" class="btn">
       </fieldset>
     </form>
     <form method="post" action="../controllers/AcceptController.php">
       <input type="hidden" name="token" value="<?= e(token()) ?>">
-      <div id="orderList"></div>
+      <?php foreach ($dash["orders"] as $o): ?>
+        <div class="order">
+          <p>#<?= (int) $o["id"] ?> (<?= e($o["type"]) ?>) <?= e($o["pickup"]) ?> to <?= e($o["drop_place"]) ?> | <?= e($o["distance"]) ?> km | Tk <?= (int) $o["fare"] ?></p>
+          <button class="btn btn-green btn-small" name="order_id" value="<?= (int) $o["id"] ?>">Accept</button>
+        </div>
+      <?php endforeach; ?>
+      <?php if (!$dash["orders"]): ?><p class="empty">No open orders match</p><?php endif; ?>
     </form>
-    <script src="../js/rider.js"></script>
   <?php endif; ?>
 </div>
 <?php include __DIR__ . "/../footer.php"; ?>
